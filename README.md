@@ -31,6 +31,10 @@ Predicting the probability that a loan applicant will default (PD), using the Ho
 - Rare income types (unemployed, student, businessman, maternity leave; under 25 applicants each) showed extreme rates (0%-40%) that are noise; they were grouped into "Other".
 - The DAYS_EMPLOYED placeholder matches pensioners (same ~55k count and 5.4% default rate).
 - The DAYS_EMPLOYED value 365243 is a system code for "not employed": a crosstab showed all 55,374 such rows are pensioners (55,352) or unemployed (22). They were kept and flagged (`EMP_ANOM`).
+- In the correlation check, the three EXT_SOURCE scores are the features most correlated with default (-0.16 to -0.18), and only weakly correlated with each other, so all three are kept.
+- AMT_CREDIT and AMT_GOODS_PRICE are almost identical (0.99); only one will be used in the scorecard to avoid multicollinearity.
+- EXT_SOURCE_1 is missing for 56% of applicants and EXT_SOURCE_3 for 20%. Missingness itself is a risk signal: applicants without EXT_SOURCE_3 default at 9.3% vs 7.8%. Missing values are not filled with the mean; they get their own WoE bin in the scorecard, and LightGBM handles them natively.
+
 
 
 
