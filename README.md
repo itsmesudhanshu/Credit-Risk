@@ -27,8 +27,12 @@ Predicting the probability that a loan applicant will default (PD), using the Ho
 - **Employment placeholder:** 55,374 rows (18%) had `DAYS_EMPLOYED = 365243` (mostly pensioners). This group defaults less (5.4% vs 8.7%), so it was flagged (`EMP_ANOM`) instead of dropped.
 - Income and loan amount are only weakly related, which motivates ratio features such as credit-to-income.
 - Many building-related columns (e.g. `COMMONAREA_AVG`) are ~70% missing.
+- Default rate falls with education: ~5.4% (higher education) vs ~8.9% (secondary).
+- Rare income types (unemployed, student, businessman, maternity leave; under 25 applicants each) showed extreme rates (0%-40%) that are noise; they were grouped into "Other".
+- The DAYS_EMPLOYED placeholder matches pensioners (same ~55k count and 5.4% default rate).
+- The DAYS_EMPLOYED value 365243 is a system code for "not employed": a crosstab showed all 55,374 such rows are pensioners (55,352) or unemployed (22). They were kept and flagged (`EMP_ANOM`).
 
-![EDA overview](reports/eda_overview.png)
+
 
 ## Next steps
 - Ratio features (credit/income, annuity/income)
