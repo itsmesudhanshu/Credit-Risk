@@ -1,0 +1,12 @@
+pandas
+numpy
+duckdb
+pyarrow
+matplotlib
+seaborn
+scikit-learn
+lightgbm
+shap
+fastapi
+uvicorn
+joblib
